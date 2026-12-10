@@ -4,11 +4,13 @@
         "lineWidth": 120
     },
     "imports": {
-        "zod": "npm:zod@3.23.8"
+        "effect": "npm:effect@4.2.1",
+        "@std/assert": "jsr:@std/assert@1.0.19"
     },
     "tasks": {
         "fetch": "deno run --allow-read=.env --allow-write=contributions.json,grid.svg --allow-env=CONTRIB_TOKEN,GITHUB_TOKEN,CONTRIB_LOGIN --allow-net=api.github.com fetch-contributions.ts",
         "preview": "deno run --allow-read=contributions.json --allow-write=grid.svg preview-svg.ts",
-        "serve": "deno run --allow-net --allow-read jsr:@std/http@1.0.9/file-server --port 8000"
+        "serve": "deno run --allow-net --allow-read jsr:@std/http@1.0.9/file-server --port 8000",
+        "test": "deno test fetch-contributions_test.ts"
     }
 }

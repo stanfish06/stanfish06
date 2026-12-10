@@ -1,18 +1,26 @@
 {
   "version": "5",
   "specifiers": {
+    "jsr:@std/assert@1.0.19": "1.0.19",
     "jsr:@std/cli@^1.0.6": "1.0.32",
     "jsr:@std/encoding@^1.0.5": "1.0.11",
     "jsr:@std/fmt@^1.0.3": "1.0.10",
     "jsr:@std/http@1.0.9": "1.0.9",
+    "jsr:@std/internal@^1.0.12": "1.0.14",
     "jsr:@std/internal@^1.0.14": "1.0.14",
     "jsr:@std/media-types@^1.0.3": "1.1.0",
     "jsr:@std/net@^1.0.4": "1.0.7",
     "jsr:@std/path@^1.0.7": "1.1.6",
     "jsr:@std/streams@^1.0.7": "1.2.0",
-    "npm:zod@3.23.8": "3.23.8"
+    "npm:effect@4.2.1": "4.2.1"
   },
   "jsr": {
+    "@std/assert@1.0.19": {
+      "integrity": "eaada96ee120cb980bc47e040f82814d786fe8162ecc53c91d8df60b8755991e",
+      "dependencies": [
+        "jsr:@std/internal@^1.0.12"
+      ]
+    },
     "@std/cli@1.0.32": {
       "integrity": "188b3a100d6202d64e3f5bd3d799c7fa4f6d77f92cc65eb7f641c1fa0aa92a66"
     },
@@ -46,7 +54,7 @@
     "@std/path@1.1.6": {
       "integrity": "c68485c2a4dfbb5ae3cc74fae4e8c4e5d874cf8a8ed12927917235c758b46cbe",
       "dependencies": [
-        "jsr:@std/internal"
+        "jsr:@std/internal@^1.0.14"
       ]
     },
     "@std/streams@1.2.0": {
@@ -54,13 +62,14 @@
     }
   },
   "npm": {
-    "zod@3.23.8": {
-      "integrity": "sha512-XBx9AXhXktjUqnepgTiE5flcKIYWi/rme0Eaj+5Y0lftuGBq+jyRu/md4WnuxqgP1ubdpNCsYEYPxrzVHD8d6g=="
+    "effect@4.2.1": {
+      "integrity": "sha512-8iAVVp7ERkoZ/UnvdLryTMv84qJZTdcBHDJgKuPWsfZNrIvcE+otuWtFeEXvobvCmJqoJ++V18Va7ZjNbF2+xw=="
     }
   },
   "workspace": {
     "dependencies": [
-      "npm:zod@3.23.8"
+      "jsr:@std/assert@1.0.19",
+      "npm:effect@4.2.1"
     ]
   }
 }

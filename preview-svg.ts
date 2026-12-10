@@ -24,7 +24,49 @@ const waveDuration = 3;
 const waveSigmaLeft = 90;
 const waveSigmaRight = 30;
 
+// Stats panel, drawn below the grid when the data has stats
+const statsGap = 16; // space between grid and stats panels
+const statsHeight = 7 * (cellSize + cellGap) - cellGap; // equal to grid height so both panels share one glass filter
+const statsPad = 28; // left and right inner padding
+const statsColWidth = 140; // width per stat column (2 columns)
+const statsRowGap = 36; // baseline distance between the 2 stat rows
+const statsLangGap = 32; // space between stats and languages
+const valueSize = 22;
+const valueWeight = 600;
+const labelSize = 13;
+const langBarHeight = 8;
+const langLegendCols = 4;
+const langLegendRowGap = 22;
+const langPctDigits = 0; // decimals in legend percentages
+const langTextSize = 12;
+const langDot = 4; // legend dot radius
+const langColors = [
+    "#0072BD",
+    "#D95319",
+    "#EDB120",
+    "#7E2F8E",
+    "#77AC30",
+    "#4DBEEE",
+    "#A2142F",
+    "#FFD60A",
+    "#6582FD",
+    "#FF453A",
+    "#00A3A3",
+    "#CB845D",
+]; // gem12, in language rank order
+const statsBg = color1;
+const statsRefract = false; // refraction blurs text everywhere outside the sweep band
+const valueColor = color2;
+const textColor = "#E6ECEE";
+const mutedColor = "#8FA3A9";
+const fontFamily = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
+const compactFrom = 10000; // numbers at or above this render as 12.3K
+const statLabels = { stars: "Stars", commits: "Commits", prs: "PRs", contributedTo: "Contributed to" } as const;
+
 export type Day = { date: string; weekday: number; count: number; level: number };
+export type Stats = { stars: number; commits: number; prs: number; contributedTo: number };
+export type Language = { name: string; size: number; share: number };
+export type PreviewData = { weeks: Day[][]; stats?: Stats; languages?: Language[] };
 
 function mix(a: string, b: string, t: number): string {
     const ca = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16));
@@ -139,13 +181,21 @@ function bandStops(): { width: number; stops: string[] } {
     return { width, stops };
 }
 
-export async function buildPreview(weeks: Day[][]): Promise<string> {
+function escapeXml(s: string): string {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function formatCount(n: number): string {
+    return n >= compactFrom
+        ? new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(n)
+        : n.toLocaleString("en-US");
+}
+
+function gridCells(weeks: Day[][]): string[] {
     const recent = weeks.slice(-previewWeeks);
     const offset = previewWeeks - recent.length;
     const step = cellSize + cellGap;
-    const width = previewWeeks * step - cellGap;
-    const height = 7 * step - cellGap;
-    const rects = recent.flatMap((week, w) =>
+    return recent.flatMap((week, w) =>
         week.map((day) => {
             const x = (w + offset) * step;
             const y = day.weekday * step;
@@ -153,41 +203,95 @@ export async function buildPreview(weeks: Day[][]): Promise<string> {
             return `<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="${cellRadius}" fill="${fill}"/>`;
         })
     );
+}
+
+// left: 2x2 stat values with labels; right: stacked language bar with a legend below
+function statsContent(width: number, stats: Stats, languages: Language[]): string[] {
+    const font = `font-family="${fontFamily}"`;
+    const row1 = Math.round((statsHeight - statsRowGap) / 2 + valueSize * 0.36);
+    const entries = Object.entries(statLabels) as [keyof Stats, string][];
+    const statTexts = entries.map(([key, label], i) => {
+        const x = statsPad + (i % 2) * statsColWidth;
+        const y = row1 + Math.floor(i / 2) * statsRowGap;
+        return `<text x="${x}" y="${y}" ${font}><tspan font-size="${valueSize}" font-weight="${valueWeight}" fill="${valueColor}">${
+            formatCount(stats[key])
+        }</tspan><tspan dx="8" font-size="${labelSize}" fill="${mutedColor}">${label}</tspan></text>`;
+    });
+
+    const langX = statsPad + 2 * statsColWidth + statsLangGap;
+    const langW = width - statsPad - langX;
+    const barY = row1 - Math.round(valueSize * 0.36) - langBarHeight / 2;
+    let cursor = langX;
+    const segments = languages.map((lang, i) => {
+        const w = lang.share * langW;
+        const rect = `<rect x="${cursor.toFixed(2)}" y="${barY}" width="${
+            w.toFixed(2)
+        }" height="${langBarHeight}" fill="${langColors[i % langColors.length]}"/>`;
+        cursor += w;
+        return rect;
+    });
+    const colW = langW / langLegendCols;
+    const legendRows = Math.ceil(languages.length / langLegendCols);
+    const legend = languages.map((lang, i) => {
+        const x = langX + (i % langLegendCols) * colW;
+        // last legend row shares its baseline with the second stat row
+        const y = row1 + statsRowGap - (legendRows - 1 - Math.floor(i / langLegendCols)) * langLegendRowGap;
+        return [
+            `<circle cx="${(x + langDot).toFixed(2)}" cy="${y - langTextSize * 0.35}" r="${langDot}" fill="${
+                langColors[i % langColors.length]
+            }"/>`,
+            `<text x="${
+                (x + langDot * 2 + 6).toFixed(2)
+            }" y="${y}" font-size="${langTextSize}" ${font}><tspan fill="${textColor}">${
+                escapeXml(lang.name)
+            }</tspan><tspan dx="5" fill="${mutedColor}">${(lang.share * 100).toFixed(langPctDigits)}%</tspan></text>`,
+        ].join("");
+    });
+    return [
+        `<rect width="${width}" height="${statsHeight}" fill="${statsBg}"/>`,
+        ...statTexts,
+        `<clipPath id="langbar"><rect x="${langX}" y="${barY}" width="${langW}" height="${langBarHeight}" rx="${
+            langBarHeight / 2
+        }"/></clipPath>`,
+        `<g clip-path="url(#langbar)">`,
+        ...segments,
+        `</g>`,
+        ...legend,
+    ];
+}
+
+// clip, refraction filter and sweep mask for one panel size; panels of equal size share them
+async function glassDefs(id: string, width: number, height: number): Promise<string[]> {
     const map = await encodePng(width, height, glassMap(width, height, cornerRadius, glassBezel));
     const band = bandStops();
     const from = -3 * waveSigmaRight - 3 * waveSigmaLeft;
-    const to = width;
     const sweepEnd = (waveDuration / waveInterval).toFixed(4);
     return [
-        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">`,
-        `<defs>`,
-        `<clipPath id="c"><rect width="${width}" height="${height}" rx="${cornerRadius}"/></clipPath>`,
-        `<g id="cells">`,
-        ...rects,
-        `</g>`,
-        `<filter id="liquid" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}" color-interpolation-filters="sRGB">`,
+        `<clipPath id="c${id}"><rect width="${width}" height="${height}" rx="${cornerRadius}"/></clipPath>`,
+        `<filter id="liquid${id}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}" color-interpolation-filters="sRGB">`,
         `<feGaussianBlur in="SourceGraphic" stdDeviation="${glassBlur}" result="blur"/>`,
         `<feImage href="data:image/png;base64,${map}" x="0" y="0" width="${width}" height="${height}" preserveAspectRatio="none" result="map"/>`,
         `<feDisplacementMap in="blur" in2="map" scale="${glassRefraction}" xChannelSelector="R" yChannelSelector="G" result="bent"/>`,
         `<feColorMatrix in="bent" type="saturate" values="${glassSaturate}"/>`,
         `</filter>`,
-        `<filter id="glow" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="${
-            rimGlowWidth / 2
-        }"/></filter>`,
-        `<linearGradient id="band" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${band.width}" y2="0">`,
+        `<linearGradient id="band${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${band.width}" y2="0">`,
         ...band.stops,
         `</linearGradient>`,
-        `<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}">`,
+        `<mask id="m${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}">`,
         `<rect width="${width}" height="${height}" fill="#fff"/>`,
-        `<rect width="${band.width}" height="${height}" fill="url(#band)">`,
-        `<animateTransform attributeName="transform" type="translate" values="${from} 0; ${to} 0; ${to} 0" keyTimes="0; ${sweepEnd}; 1" calcMode="spline" keySplines="0.45 0 0.55 1; 0 0 1 1" dur="${waveInterval}s" repeatCount="indefinite"/>`,
+        `<rect width="${band.width}" height="${height}" fill="url(#band${id})">`,
+        `<animateTransform attributeName="transform" type="translate" values="${from} 0; ${width} 0; ${width} 0" keyTimes="0; ${sweepEnd}; 1" calcMode="spline" keySplines="0.45 0 0.55 1; 0 0 1 1" dur="${waveInterval}s" repeatCount="indefinite"/>`,
         `</rect>`,
         `</mask>`,
-        `</defs>`,
-        `<g clip-path="url(#c)">`,
-        `<use href="#cells"/>`,
-        `<g mask="url(#m)">`,
-        `<use href="#cells" filter="url(#liquid)"/>`,
+    ];
+}
+
+function glassPanel(id: string, content: string, width: number, height: number, y: number, refract: boolean): string[] {
+    return [
+        `<g transform="translate(0 ${y})" clip-path="url(#c${id})">`,
+        `<use href="#${content}"/>`,
+        `<g mask="url(#m${id})">`,
+        ...(refract ? [`<use href="#${content}" filter="url(#liquid${id})"/>`] : []),
         `<rect width="${width}" height="${height}" fill="${glassTint}" fill-opacity="${glassTintOpacity}"/>`,
         `<rect width="${width}" height="${height}" rx="${cornerRadius}" fill="none" stroke="#fff" stroke-opacity="${rimGlowOpacity}" stroke-width="${rimGlowWidth}" filter="url(#glow)"/>`,
         `<rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="${
@@ -195,12 +299,41 @@ export async function buildPreview(weeks: Day[][]): Promise<string> {
         }" fill="none" stroke="#fff" stroke-opacity="${rimOpacity}"/>`,
         `</g>`,
         `</g>`,
+    ];
+}
+
+export async function buildPreview(data: PreviewData): Promise<string> {
+    const step = cellSize + cellGap;
+    const width = previewWeeks * step - cellGap;
+    const gridHeight = 7 * step - cellGap;
+    const withStats = data.stats !== undefined;
+    const height = withStats ? gridHeight + statsGap + statsHeight : gridHeight;
+    const statsId = statsHeight === gridHeight ? "g" : "s";
+
+    const defs = [...await glassDefs("g", width, gridHeight)];
+    if (withStats && statsId === "s") defs.push(...await glassDefs("s", width, statsHeight));
+    const body = glassPanel("g", "cells", width, gridHeight, 0, true);
+    if (data.stats) body.push(...glassPanel(statsId, "stats", width, statsHeight, gridHeight + statsGap, statsRefract));
+
+    return [
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">`,
+        `<defs>`,
+        `<g id="cells">`,
+        ...gridCells(data.weeks),
+        `</g>`,
+        ...(data.stats ? [`<g id="stats">`, ...statsContent(width, data.stats, data.languages ?? []), `</g>`] : []),
+        `<filter id="glow" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="${
+            rimGlowWidth / 2
+        }"/></filter>`,
+        ...defs,
+        `</defs>`,
+        ...body,
         `</svg>`,
     ].join("\n");
 }
 
 if (import.meta.main) {
-    const data = JSON.parse(await Deno.readTextFile(dataFile)) as { weeks: Day[][] };
-    await Deno.writeTextFile(previewFile, (await buildPreview(data.weeks)) + "\n");
+    const data = JSON.parse(await Deno.readTextFile(dataFile)) as PreviewData;
+    await Deno.writeTextFile(previewFile, (await buildPreview(data)) + "\n");
     console.log(`Wrote ${previewFile} from ${dataFile}`);
 }

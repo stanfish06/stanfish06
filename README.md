@@ -1,10 +1,9 @@
+<a href="https://stanfish06.github.io/stanfish06/">
+  <img src="grid.svg" alt="Contribution grid" width="100%"/>
+</a>
+
 <table>
   <tr>
-    <td rowspan="2">
-      <a href="https://github.com/stanfish06/github-readme-stats">
-        <img src="https://github-readme-stats-lch8.vercel.app/api/top-langs/?username=stanfish06&hide=HTML,Jupyter+Notebook,MATLAB,Mathematica&hide_progress=false&exclude_repo=dot-agents,skillquarium,Chikungunya-Zika,meme,clawd,phage,bacteria-phage-simulation,google-colab&langs_count=8&layout=donut" alt="Top Langs"/>
-      </a>
-    </td>
     <td align="center"><img src="ufo.gif" alt="nothing" height="110"/></td>
     <td align="center"><img src="coffee.gif" alt="nothing" height="110"/></td>
     <td align="center"><img src="claude.gif" alt="nothing" height="110"/></td>
@@ -18,10 +17,6 @@
 <!--<div align="left">-->
 <!--  <img src="sp_1.png" alt="banner" width="65%"/>-->
 <!--</div>-->
-
-<a href="https://stanfish06.github.io/stanfish06/">
-  <img src="grid.svg" alt="Contribution grid" width="100%"/>
-</a>
 
 <table>
   <tr>
