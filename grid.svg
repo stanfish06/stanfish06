@@ -363,32 +363,33 @@
 <rect x="816" y="32" width="14" height="14" rx="2" fill="rgb(120, 147, 23)"/>
 <rect x="816" y="48" width="14" height="14" rx="2" fill="rgb(120, 147, 23)"/>
 <rect x="816" y="64" width="14" height="14" rx="2" fill="rgb(120, 147, 23)"/>
+<rect x="816" y="80" width="14" height="14" rx="2" fill="rgb(120, 147, 23)"/>
 </g>
 <g id="stats">
 <rect width="830" height="110" fill="#11262D"/>
-<text x="28" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><tspan font-size="22" font-weight="600" fill="#DFFF00">51</tspan><tspan dx="8" font-size="13" fill="#8FA3A9">Stars</tspan></text>
-<text x="168" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><tspan font-size="22" font-weight="600" fill="#DFFF00">1,798</tspan><tspan dx="8" font-size="13" fill="#8FA3A9">Commits</tspan></text>
-<text x="28" y="81" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><tspan font-size="22" font-weight="600" fill="#DFFF00">980</tspan><tspan dx="8" font-size="13" fill="#8FA3A9">PRs</tspan></text>
+<text x="28" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><tspan font-size="22" font-weight="600" fill="#DFFF00">53</tspan><tspan dx="8" font-size="13" fill="#8FA3A9">Stars</tspan></text>
+<text x="168" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><tspan font-size="22" font-weight="600" fill="#DFFF00">1,809</tspan><tspan dx="8" font-size="13" fill="#8FA3A9">Commits</tspan></text>
+<text x="28" y="81" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><tspan font-size="22" font-weight="600" fill="#DFFF00">985</tspan><tspan dx="8" font-size="13" fill="#8FA3A9">PRs</tspan></text>
 <text x="168" y="81" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><tspan font-size="22" font-weight="600" fill="#DFFF00">12</tspan><tspan dx="8" font-size="13" fill="#8FA3A9">Contributed to</tspan></text>
 <clipPath id="langbar"><rect x="340" y="33" width="462" height="8" rx="4"/></clipPath>
 <g clip-path="url(#langbar)">
-<rect x="340.00" y="33" width="263.92" height="8" fill="#0072BD"/>
-<rect x="603.92" y="33" width="141.46" height="8" fill="#D95319"/>
-<rect x="745.39" y="33" width="21.65" height="8" fill="#EDB120"/>
-<rect x="767.03" y="33" width="9.94" height="8" fill="#7E2F8E"/>
-<rect x="776.98" y="33" width="7.57" height="8" fill="#77AC30"/>
-<rect x="784.54" y="33" width="6.81" height="8" fill="#4DBEEE"/>
-<rect x="791.35" y="33" width="5.61" height="8" fill="#A2142F"/>
-<rect x="796.96" y="33" width="5.04" height="8" fill="#FFD60A"/>
+<rect x="340.00" y="33" width="261.17" height="8" fill="#0072BD"/>
+<rect x="601.17" y="33" width="141.45" height="8" fill="#D95319"/>
+<rect x="742.63" y="33" width="22.46" height="8" fill="#EDB120"/>
+<rect x="765.09" y="33" width="9.95" height="8" fill="#7E2F8E"/>
+<rect x="775.04" y="33" width="8.95" height="8" fill="#77AC30"/>
+<rect x="783.99" y="33" width="7.47" height="8" fill="#4DBEEE"/>
+<rect x="791.46" y="33" width="5.54" height="8" fill="#A2142F"/>
+<rect x="797.00" y="33" width="5.00" height="8" fill="#FFD60A"/>
 </g>
 <circle cx="344.00" cy="54.8" r="4" fill="#0072BD"/><text x="354.00" y="59" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><tspan fill="#E6ECEE">TypeScript</tspan><tspan dx="5" fill="#8FA3A9">57%</tspan></text>
 <circle cx="459.50" cy="54.8" r="4" fill="#D95319"/><text x="469.50" y="59" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><tspan fill="#E6ECEE">Python</tspan><tspan dx="5" fill="#8FA3A9">31%</tspan></text>
 <circle cx="575.00" cy="54.8" r="4" fill="#EDB120"/><text x="585.00" y="59" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><tspan fill="#E6ECEE">Rust</tspan><tspan dx="5" fill="#8FA3A9">5%</tspan></text>
 <circle cx="690.50" cy="54.8" r="4" fill="#7E2F8E"/><text x="700.50" y="59" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><tspan fill="#E6ECEE">Shell</tspan><tspan dx="5" fill="#8FA3A9">2%</tspan></text>
-<circle cx="344.00" cy="76.8" r="4" fill="#77AC30"/><text x="354.00" y="81" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><tspan fill="#E6ECEE">TeX</tspan><tspan dx="5" fill="#8FA3A9">2%</tspan></text>
-<circle cx="459.50" cy="76.8" r="4" fill="#4DBEEE"/><text x="469.50" y="81" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><tspan fill="#E6ECEE">JavaScript</tspan><tspan dx="5" fill="#8FA3A9">1%</tspan></text>
+<circle cx="344.00" cy="76.8" r="4" fill="#77AC30"/><text x="354.00" y="81" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><tspan fill="#E6ECEE">JavaScript</tspan><tspan dx="5" fill="#8FA3A9">2%</tspan></text>
+<circle cx="459.50" cy="76.8" r="4" fill="#4DBEEE"/><text x="469.50" y="81" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><tspan fill="#E6ECEE">TeX</tspan><tspan dx="5" fill="#8FA3A9">2%</tspan></text>
 <circle cx="575.00" cy="76.8" r="4" fill="#A2142F"/><text x="585.00" y="81" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><tspan fill="#E6ECEE">Lua</tspan><tspan dx="5" fill="#8FA3A9">1%</tspan></text>
-<circle cx="690.50" cy="76.8" r="4" fill="#FFD60A"/><text x="700.50" y="81" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><tspan fill="#E6ECEE">C</tspan><tspan dx="5" fill="#8FA3A9">1%</tspan></text>
+<circle cx="690.50" cy="76.8" r="4" fill="#FFD60A"/><text x="700.50" y="81" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><tspan fill="#E6ECEE">CSS</tspan><tspan dx="5" fill="#8FA3A9">1%</tspan></text>
 </g>
 <filter id="glow" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
 <clipPath id="cg"><rect width="830" height="110" rx="24"/></clipPath>
