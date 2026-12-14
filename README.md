@@ -7,6 +7,7 @@
     <td align="center"><img src="ufo.gif" alt="nothing" height="110"/></td>
     <td align="center"><img src="coffee.gif" alt="nothing" height="110"/></td>
     <td align="center"><img src="claude.gif" alt="nothing" height="110"/></td>
+    <td align="center"><img src="claude_2.gif" alt="nothing" height="110"/></td>
   </tr>
   <tr>
     <td align="center"><img src="man.jpg" alt="nothing" height="110"/></td>
