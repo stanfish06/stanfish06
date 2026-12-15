@@ -13,6 +13,7 @@
     <td align="center"><img src="man.jpg" alt="nothing" height="110"/></td>
     <td align="center"><img src="arch.png" alt="nothing" height="110"/></td>
     <td align="center"><img src="gpt.gif" alt="nothing" height="110"/></td>
+    <td align="center"><a href="./lambda-digital.webp?raw=1"><img src="lambda-readme.webp" alt="Animated lambda phage with a glowing DNA helix" height="110"/></a></td>
   </tr>
 </table>
 <!--<div align="left">-->
