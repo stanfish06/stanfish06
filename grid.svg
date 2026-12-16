@@ -361,12 +361,13 @@
 <rect x="816" y="0" width="14" height="14" rx="2" fill="rgb(172, 201, 11)"/>
 <rect x="816" y="16" width="14" height="14" rx="2" fill="rgb(120, 147, 23)"/>
 <rect x="816" y="32" width="14" height="14" rx="2" fill="rgb(223, 255, 0)"/>
+<rect x="816" y="48" width="14" height="14" rx="2" fill="rgb(69, 92, 34)"/>
 </g>
 <g id="stats">
 <rect width="830" height="110" fill="#11262D"/>
 <text x="28" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><tspan font-size="22" font-weight="600" fill="#DFFF00">53</tspan><tspan dx="8" font-size="13" fill="#8FA3A9">Stars</tspan></text>
-<text x="168" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><tspan font-size="22" font-weight="600" fill="#DFFF00">1,937</tspan><tspan dx="8" font-size="13" fill="#8FA3A9">Commits</tspan></text>
-<text x="28" y="81" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><tspan font-size="22" font-weight="600" fill="#DFFF00">1,012</tspan><tspan dx="8" font-size="13" fill="#8FA3A9">PRs</tspan></text>
+<text x="168" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><tspan font-size="22" font-weight="600" fill="#DFFF00">1,938</tspan><tspan dx="8" font-size="13" fill="#8FA3A9">Commits</tspan></text>
+<text x="28" y="81" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><tspan font-size="22" font-weight="600" fill="#DFFF00">1,016</tspan><tspan dx="8" font-size="13" fill="#8FA3A9">PRs</tspan></text>
 <text x="168" y="81" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><tspan font-size="22" font-weight="600" fill="#DFFF00">12</tspan><tspan dx="8" font-size="13" fill="#8FA3A9">Contributed to</tspan></text>
 <clipPath id="langbar"><rect x="340" y="33" width="462" height="8" rx="4"/></clipPath>
 <g clip-path="url(#langbar)">
