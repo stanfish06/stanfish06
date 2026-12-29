@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Shenxi</title>
+  <!-- Browser-tab icon: the brand mark (logo R4) as a still image. Black tile in a light browser,
+       the inverted white tile in a dark one, as the app's own mark switches with its theme -->
+  <style>
+    .tile { fill: #0a0a0a; }
+    .face { fill: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #f5f5f5; }
+      .face { fill: #0a0a0a; }
+      .f1 { fill-opacity: .2; } .f2 { fill-opacity: .5; } .f3 { fill-opacity: .62; }
+      .f4 { fill-opacity: .85; } .f5 { fill-opacity: .75; } .f6 { fill-opacity: .95; }
+    }
+  </style>
+  <defs>
+    <!-- the crystal's outline with its six corners rounded (2 units of 64) -->
+    <clipPath id="crystal">
+      <path d="M33.58 5.23 L48.42 16.77 Q50 18 50 20 L50 42 Q50 44 48.5 45.33 L33.5 58.67 Q32 60 30.5 58.67 L15.5 45.33 Q14 44 14 42 L14 20 Q14 18 15.58 16.77 L30.42 5.23 Q32 4 33.58 5.23 Z"/>
+    </clipPath>
+  </defs>
+  <rect class="tile" width="64" height="64" rx="14"/>
+  <g transform="translate(11 11) scale(0.656)" clip-path="url(#crystal)">
+    <polygon class="face f1" points="32,4 14,18 32,24" fill-opacity="1"/>
+    <polygon class="face f2" points="32,4 50,18 32,24" fill-opacity=".75"/>
+    <polygon class="face f3" points="14,18 32,24 32,38 14,44" fill-opacity=".58"/>
+    <polygon class="face f4" points="50,18 32,24 32,38 50,44" fill-opacity=".36"/>
+    <polygon class="face f5" points="14,44 32,38 32,60" fill-opacity=".44"/>
+    <polygon class="face f6" points="50,44 32,38 32,60" fill-opacity=".24"/>
+  </g>
+</svg>
